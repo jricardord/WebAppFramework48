@@ -1,0 +1,46 @@
+﻿@model WebApplication1.Models.Persona
+
+@{
+    ViewBag.Title = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+
+    <div>
+        @Html.LabelFor(m => m.Nombre)
+        @Html.TextBoxFor(m => m.Nombre)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Edad)
+        @Html.TextBoxFor(m => m.Edad, new { type = "number", min = "0", max = "120" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Sexo)
+        @Html.DropDownListFor(m => m.Sexo, new SelectList(new[] {
+            new { Value = "M", Text = "Masculino" },
+            new { Value = "F", Text = "Femenino" },
+            new { Value = "O", Text = "Otro" }
+        }, "Value", "Text"), "Seleccione...")
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.CURP)
+        @Html.TextBoxFor(m => m.CURP, new { maxlength = "18" })
+    </div>
+
+    <button type="submit" onclick="return confirmarEliminacion();">Eliminar</button>
+    @Html.ActionLink("Cancelar", "Index");
+}
+
+<script type="text/javascript">
+    function confirmarEliminacion() {
+        return confirm("¿Está seguro de que desea eliminar este registro?");
+    }
+</script>

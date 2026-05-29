@@ -1,0 +1,38 @@
+﻿@model IEnumerable<WebApplication1.Models.Persona>
+
+@{ ViewBag.Title = "Listado de Personas"; }
+
+<h2>Personas</h2>
+<div class="text-right">
+    @Html.ActionLink("Agregar persona", "AddPerson", "Personas")
+</div>
+<div class="container">
+    <div class="row col-lg-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Sexo</th>
+                    <th>CURP</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var persona in Model)
+                {
+                    <tr>
+                        <td>@persona.Nombre</td>
+                        <td>@persona.Edad</td>
+                        <td>@persona.Sexo</td>
+                        <td>@persona.CURP</td>
+                        <td>
+                            @Html.ActionLink("Editar", "Editar", new { id = persona.Id }) |
+                            @Html.ActionLink("Eliminar", "Eliminar", new { id = persona.Id })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

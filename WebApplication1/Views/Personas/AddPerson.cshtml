@@ -1,0 +1,65 @@
+﻿@model WebApplication1.Models.Persona
+
+@{
+    ViewBag.Title = "Add Person";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Datos de la persona</h2>
+
+<div class="container">
+    <div class="row col-lg-12">
+        <form method="post" action="/Personas/Crear">
+            <div class="row">
+                <div class="col-lg-3">
+                    <label for="Nombre">Nombre:</label>
+                </div>
+                <div class="col-lg-3">
+                    @Html.TextBoxFor(m => m.Nombre);
+                    @*<input type="text" id="Nombre" name="Nombre" required />*@
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label for="Edad">Edad:</label>
+                </div>
+                <div class="col-lg-3">
+                    @Html.TextBoxFor(m => m.Edad, new { type = "number", min = "0", max = "120" })
+                    @*<input type="number" id="Edad" name="Edad" min="0" max="120" required />*@
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label for="Sexo">Sexo:</label>
+                </div>
+                <div class="col-lg-3">
+                    @*<select id="Sexo" name="Sexo" required>
+                    <option value="">Seleccione...</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                    <option value="O">Otro</option>
+                    </select>*@
+                    @Html.DropDownListFor(m => m.Sexo, new SelectList(new[] {
+                        new { Value = "M", Text = "Masculino" },
+                        new { Value = "F", Text = "Femenino" },
+                        new { Value = "O", Text = "Otro" }
+                    }, "Value", "Text"), "Seleccione...")
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-3">
+                    <label for="CURP">CURP:</label>
+                </div>
+                <div class="col-lg-3">
+                    @Html.TextBoxFor(m => m.CURP, new { maxlength = "18" })
+                    @*<input type="text" id="CURP" name="CURP" maxlength="18" required />*@
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3"><button type="submit">Guardar</button></div>
+                <div class="col-lg-3"><button type="reset">Limpiar</button></div>
+            </div>
+        </form>
+    </div>
+</div>
